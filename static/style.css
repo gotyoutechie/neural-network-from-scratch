@@ -1,0 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap");
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; padding: 24px 40px; color: #0A1725; background: #fff;
+  font: 600 22px Montserrat, "Segoe UI", sans-serif;
+  display: grid; grid-template: "title title" auto "pad answer" 176px "pad bars" 308px "clear ." auto / 504px minmax(300px, 420px);
+  gap: 20px 38px; align-content: center; justify-content: center; user-select: none;
+}
+h1 { grid-area: title; font-size: 36px; font-weight: 800; }
+#pad { grid-area: pad; width: 504px; height: 504px; image-rendering: pixelated; background: #0A1725; border-radius: 18px; cursor: crosshair; touch-action: none; }
+#answer { grid-area: answer; display: grid; place-items: center; font-size: 140px; font-weight: 800; line-height: 1; color: #FF7A0A; background: #FFF4E8; border: 3px solid #FFD3A8; border-radius: 24px; }
+#bars { grid-area: bars; display: grid; align-content: space-between; }
+#bars p { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums; }
+meter { flex: 1; display: block; height: 18px; appearance: none; }
+meter::-webkit-meter-inner-element { display: block; position: static; margin: 0; transform: none; height: 100%; }
+meter::-webkit-meter-bar { height: 100%; position: static; margin: 0; transform: none; background: #E4EEFB; border: 0; border-radius: 99px; }
+meter::-webkit-meter-optimum-value { background: linear-gradient(90deg, #5AA9FF, #1E6BFF); border-radius: 99px; }
+button { grid-area: clear; justify-self: start; font: inherit; font-weight: 800; color: #0A1725; background: #E4EEFB; border: 0; border-radius: 99px; padding: 12px 36px 13px; cursor: pointer; }

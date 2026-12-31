@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<link rel="stylesheet" href="/static/style.css">
+
+<h1>Draw a number</h1>
+<canvas id="pad" width="28" height="28"></canvas>
+<div id="answer">?</div>
+<div id="bars"></div>
+<button onclick="location.reload()">Clear</button>
+
+<script>
+  const pen = pad.getContext("2d")
+  pen.strokeStyle = "white"
+  pen.lineCap = "round"
+  pen.lineWidth = 2
+
+  pad.onpointerdown = (e) => {
+    pen.beginPath()
+  }
+
+  pad.onpointermove = (e) => {
+    if (!e.buttons) return
+    pen.lineTo(e.offsetX / 18, e.offsetY / 18)
+    pen.stroke()
+    ask()
+  }
+
+  async function ask() {
+    const image = pen.getImageData(0, 0, 28, 28).data
+    const dots = []
+    for (let i = 0; i < 784; i++) {
+      dots.push(image[i * 4 + 3] / 255)
+    }
+
+    const reply = await fetch("/guess", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(dots)
+    })
+    const chances = await reply.json()
+
+    const best = Math.max(...chances)
+    answer.textContent = chances.indexOf(best)
+
+    const bar = (c, n) =>
+      `<p>${n}<meter value=${c}></meter></p>`
+    bars.innerHTML = chances.map(bar).join("")
+  }
+</script>
