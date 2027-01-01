@@ -1,0 +1,13 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap");
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; padding: 12px 40px; color: #0A1725; background: #fff;
+  font: 600 22px Montserrat, "Segoe UI", sans-serif;
+  display: grid; grid-template-columns: 900px; gap: 18px; align-content: center; justify-content: center; user-select: none;
+}
+h1 { font-size: 36px; font-weight: 800; }
+#pad { width: 900px; height: 560px; border-radius: 18px; cursor: crosshair; touch-action: none; }
+label { display: flex; align-items: center; justify-content: center; gap: 26px; font-weight: 800; }
+input { appearance: none; width: 480px; height: 18px; border-radius: 99px; background: linear-gradient(90deg, #CFE2FF, #FFB061); cursor: pointer; }
+input::-webkit-slider-thumb { appearance: none; width: 42px; height: 42px; border-radius: 50%; background: #FF7A0A; border: 5px solid #0A1725; }
+input::-moz-range-thumb { width: 32px; height: 32px; border-radius: 50%; background: #FF7A0A; border: 5px solid #0A1725; }

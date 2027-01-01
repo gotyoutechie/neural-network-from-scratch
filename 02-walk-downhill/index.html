@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<link rel="stylesheet" href="/static/style.css">
+
+<h1>Draw a mountain</h1>
+<canvas id="pad" width="900" height="560"></canvas>
+<label>Small steps
+  <input id="size" type="range" max="400" value="20">
+Big steps</label>
+
+<script src="/static/draw.js"></script>
+<script>
+  async function drop(place) {
+    const step = Number(size.value)
+
+    const reply = await fetch("/walk", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({mountain, place, step})
+    })
+
+    hike(await reply.json())
+  }
+</script>

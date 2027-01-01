@@ -5,6 +5,8 @@ You train a small neural network on your own computer. Then you draw a number on
 
 You don't need a fast computer, a graphics card or any paid tool.
 
+The code of the video "How AI Learns: Blindfolded on a Mountain" is in its own folder, with its own guide: [`02-walk-downhill`](02-walk-downhill).
+
 ## What is in here
 
 | File | What it does |
